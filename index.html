@@ -4,35 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Библиотека — Учебники 9 класса</title>
-  <!-- PDF.js для автоматического извлечения обложек и количества страниц -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root[data-theme="dark"] {
-      --bg: #0b0d11;
+      --bg: #08090c;
       --text: #ffffff;
       --muted: #8b93a2;
-      --eyebrow: #92a8ff;
-      --pill-bg: #171a21;
-      --pill-border: #262b36;
-      --pill-text: #a3acb9;
+      --eyebrow: #8ea4ff;
+      --pill-bg: #121419;
+      --pill-border: #20232b;
+      --pill-text: #9aa2b1;
       --pill-active-bg: #98b0ff;
-      --pill-active-text: #0b0d11;
-      --btn-bg: #171a21;
-      --btn-border: #262b36;
+      --pill-active-text: #090b10;
+      --btn-bg: #14161b;
+      --btn-border: #22252e;
       --btn-icon: #ffffff;
-      --track: #222733;
       --accent: #98b0ff;
-      --card-hover: rgba(255, 255, 255, 0.06);
-      --modal-bg: #12151c;
-      --modal-border: #262b36;
-      --shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      --toast-bg: #1b1e26;
     }
 
     :root[data-theme="light"] {
-      --bg: #f7f9fc;
+      --bg: #f6f8fc;
       --text: #111827;
       --muted: #6b7280;
-      --eyebrow: #2b50ec;
+      --eyebrow: #2850e8;
       --pill-bg: #ffffff;
       --pill-border: #e2e7f0;
       --pill-text: #4b5563;
@@ -41,12 +36,8 @@
       --btn-bg: #ffffff;
       --btn-border: #e2e7f0;
       --btn-icon: #1f2937;
-      --track: #e5e9f2;
       --accent: #2850e8;
-      --card-hover: rgba(40, 80, 232, 0.08);
-      --modal-bg: #ffffff;
-      --modal-border: #e2e7f0;
-      --shadow: 0 12px 28px rgba(17, 24, 39, 0.12);
+      --toast-bg: #111827;
     }
 
     * {
@@ -68,7 +59,7 @@
     .app {
       max-width: 920px;
       margin: 0 auto;
-      padding: 20px 16px 32px;
+      padding: 18px 14px 28px;
     }
 
     /* Шапка */
@@ -76,31 +67,24 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 16px;
+      gap: 12px;
     }
 
     .eyebrow {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--eyebrow);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     h1 {
-      font-size: clamp(26px, 7vw, 34px);
+      font-size: clamp(27px, 7.5vw, 34px);
       font-weight: 800;
-      line-height: 1.15;
+      line-height: 1.12;
       letter-spacing: -0.02em;
       color: var(--text);
-    }
-
-    .subtitle {
-      margin-top: 8px;
-      font-size: 16px;
-      color: var(--muted);
-      font-weight: 400;
     }
 
     .header-actions {
@@ -120,7 +104,6 @@
       place-items: center;
       cursor: pointer;
       transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
     }
 
     .icon-btn:hover {
@@ -128,7 +111,7 @@
     }
 
     .icon-btn:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
 
     .icon-btn svg {
@@ -172,7 +155,7 @@
       gap: 10px;
       margin-top: 20px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding-bottom: 2px;
       scrollbar-width: none;
     }
 
@@ -200,18 +183,55 @@
       border-color: var(--pill-active-bg);
     }
 
+    /* Строка сортировки */
+    .sort-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .sort-label {
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .sort-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--pill-bg);
+      color: var(--text);
+      border: 1px solid var(--pill-border);
+      border-radius: 10px;
+      padding: 6px 28px 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+                        linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+      background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+    }
+
+    .sort-select:focus {
+      border-color: var(--accent);
+    }
+
     /* Сетка книг */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px 16px;
-      margin-top: 22px;
+      gap: 20px 14px;
+      margin-top: 18px;
     }
 
     @media (min-width: 640px) {
       .grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 26px 20px;
+        gap: 24px 18px;
       }
     }
 
@@ -226,7 +246,7 @@
       flex-direction: column;
       cursor: pointer;
       user-select: none;
-      transition: transform 0.18s ease;
+      transition: transform 0.16s ease;
     }
 
     .card:active {
@@ -236,11 +256,10 @@
     .cover-wrap {
       position: relative;
       width: 100%;
-      aspect-ratio: 0.73;
-      border-radius: 16px;
+      aspect-ratio: 0.68;
+      border-radius: 18px;
       overflow: hidden;
       background: var(--pill-bg);
-      box-shadow: var(--shadow);
     }
 
     .cover-img {
@@ -250,83 +269,95 @@
       display: block;
     }
 
+    /* Градиентная обложка как на скриншотах */
     .cover-fallback {
       width: 100%;
       height: 100%;
+      padding: 16px 14px;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 16px;
+      align-items: flex-start;
+      justify-content: flex-start;
       color: #fff;
-      position: relative;
-      overflow: hidden;
     }
 
-    .cover-fallback::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.28) 100%);
-      pointer-events: none;
-    }
-
-    .cover-fallback-top {
-      position: relative;
-      z-index: 1;
-      font-weight: 900;
-      font-size: 18px;
-      line-height: 1.1;
+    .cover-fallback-title {
+      font-size: clamp(17px, 4.6vw, 22px);
+      font-weight: 800;
+      line-height: 1.12;
       text-transform: uppercase;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      letter-spacing: 0.01em;
+      word-break: break-word;
     }
 
-    .cover-fallback-num {
-      position: relative;
-      z-index: 1;
-      align-self: flex-end;
-      font-size: 42px;
-      font-weight: 900;
-      line-height: 1;
-      color: rgba(255,255,255,0.92);
-      text-shadow: 0 3px 10px rgba(0,0,0,0.3);
-    }
-
-    /* Кнопка скачивания поверх обложки */
-    .dl-badge {
+    /* Кнопка скачивания в правом нижнем углу обложки */
+    .dl-btn {
       position: absolute;
       right: 10px;
       bottom: 10px;
-      width: 36px;
-      height: 36px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      background: rgba(12, 15, 22, 0.78);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255,255,255,0.22);
-      color: #fff;
       display: grid;
       place-items: center;
       text-decoration: none;
+      cursor: pointer;
       z-index: 2;
-      transition: transform 0.15s ease, background-color 0.15s ease;
+      transition: transform 0.15s ease;
     }
 
-    .dl-badge:hover {
-      transform: scale(1.1);
-      background: rgba(40, 80, 232, 0.92);
+    .dl-btn:hover {
+      transform: scale(1.06);
     }
 
-    .dl-badge svg {
+    .dl-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Тёмный круг кнопки */
+    .dl-btn .dl-circle {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: #1b1e24;
+      border: 1.5px solid rgba(255, 255, 255, 0.36);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+      z-index: 1;
+    }
+
+    /* Белый кружок, выглядывающий сверху-справа как на фото */
+    .dl-btn .dl-dot {
+      position: absolute;
+      top: -4px;
+      right: -2px;
       width: 17px;
       height: 17px;
-      stroke: currentColor;
+      border-radius: 50%;
+      background: #ffffff;
+      z-index: 0;
+    }
+
+    .dl-btn svg {
+      position: relative;
+      z-index: 2;
+      width: 19px;
+      height: 19px;
+      stroke: #ffffff;
       fill: none;
-      stroke-width: 2.2;
+      stroke-width: 2.1;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
 
+    .title-row {
+      margin-top: 10px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
     .card-title {
-      margin-top: 12px;
       font-size: 16px;
       font-weight: 700;
       color: var(--text);
@@ -335,149 +366,47 @@
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      min-height: 40px;
     }
 
-    .card-meta {
-      margin-top: 10px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .progress-track {
-      flex: 1;
-      height: 3px;
-      border-radius: 99px;
-      background: var(--track);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      border-radius: 99px;
-      background: var(--accent);
-      width: 5%;
-      transition: width 0.3s ease;
-    }
-
-    .page-count {
-      font-size: 13px;
+    .card-year {
+      font-size: 12px;
       font-weight: 600;
-      color: var(--accent);
-      white-space: nowrap;
+      color: var(--muted);
       flex-shrink: 0;
     }
 
-    /* Пустое состояние */
     .empty {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 48px 16px;
+      padding: 44px 16px;
       color: var(--muted);
       font-size: 16px;
     }
 
-    /* Модальное окно просмотра и скачивания */
-    .modal-overlay {
+    /* Тост-уведомление */
+    .toast {
       position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-
-    .modal-overlay.open {
-      display: flex;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 720px;
-      height: 86vh;
-      background: var(--modal-bg);
-      border: 1px solid var(--modal-border);
-      border-radius: 20px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--modal-border);
-    }
-
-    .modal-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .modal-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .btn-download {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 14px;
-      border-radius: 10px;
-      background: var(--accent);
-      color: var(--pill-active-text);
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--toast-bg);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 12px;
       font-size: 14px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: opacity 0.15s ease;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 200;
+      max-width: 90vw;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
     }
 
-    :root[data-theme="dark"] .btn-download {
-      color: #0b0d11;
-    }
-
-    .btn-download:hover {
-      opacity: 0.9;
-    }
-
-    .btn-close {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      border: 1px solid var(--modal-border);
-      background: transparent;
-      color: var(--text);
-      font-size: 20px;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-    }
-
-    .modal-body {
-      flex: 1;
-      background: #1e1e1e;
-      position: relative;
-    }
-
-    .modal-body iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
@@ -487,8 +416,7 @@
       <div class="header-top">
         <div>
           <div class="eyebrow">БИБЛИОТЕКА</div>
-          <h1 id="main-title">Учебники 9 класса</h1>
-          <div class="subtitle" id="subtitle">Загрузка списка учебников…</div>
+          <h1>Учебники 9 класса</h1>
         </div>
         <div class="header-actions">
           <button class="icon-btn" id="search-btn" title="Поиск" aria-label="Поиск">
@@ -497,14 +425,12 @@
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
           </button>
-          <button class="icon-btn" id="theme-btn" title="Сменить тему" aria-label="Сменить тему">
-            <!-- Иконка меняется через JS -->
-          </button>
+          <button class="icon-btn" id="theme-btn" title="Сменить тему" aria-label="Сменить тему"></button>
         </div>
       </div>
 
       <div class="search-wrap" id="search-wrap">
-        <input type="search" id="search-input" class="search-input" placeholder="Поиск учебника…" />
+        <input type="search" id="search-input" class="search-input" placeholder="Поиск по названию или году…" />
       </div>
     </header>
 
@@ -515,59 +441,92 @@
       <button class="pill" data-cat="humanities">Гуманитарные</button>
     </div>
 
+    <div class="sort-row">
+      <span class="sort-label">Сортировка:</span>
+      <select id="sort-select" class="sort-select" aria-label="Сортировка">
+        <option value="name-asc">По названию (А–Я)</option>
+        <option value="name-desc">По названию (Я–А)</option>
+        <option value="year-desc">По году (сначала новые)</option>
+        <option value="year-asc">По году (сначала старые)</option>
+        <option value="size-desc">По размеру (большие)</option>
+        <option value="size-asc">По размеру (маленькие)</option>
+      </select>
+    </div>
+
     <main class="grid" id="grid"></main>
   </div>
 
-  <!-- Модальное окно для чтения/скачивания -->
-  <div class="modal-overlay" id="modal-overlay">
-    <div class="modal" role="dialog" aria-modal="true">
-      <div class="modal-header">
-        <div class="modal-title" id="modal-title"></div>
-        <div class="modal-actions">
-          <a class="btn-download" id="modal-download" href="#" download>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="7 10 12 15 17 10"/>
-              <line x1="12" y1="15" x2="12" y2="3"/>
-            </svg>
-            Скачать PDF
-          </a>
-          <button class="btn-close" id="modal-close" aria-label="Закрыть">✕</button>
-        </div>
-      </div>
-      <div class="modal-body">
-        <iframe id="modal-iframe" title="Просмотр PDF"></iframe>
-      </div>
-    </div>
-  </div>
+  <div class="toast" id="toast"></div>
 
   <script>
-    // Настройка worker для PDF.js
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc =
         'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
-    // Демо-список (используется, если PDF ещё не загружены в репозиторий или при локальном запуске)
+    // Демо-карточки (используются только если в репозитории ещё нет PDF-файлов)
     const DEMO_BOOKS = [
-      { path: 'english-9.pdf', title: 'Английский язык', pages: 326, progress: 22, theme: 'english' },
-      { path: 'fizika-9.pdf', title: 'Физика', pages: 213, progress: 4, theme: 'physics' },
-      { path: 'belaruskaya-litaratura-9.pdf', title: 'Беларуская літаратура', pages: 288, progress: 14, theme: 'literature' },
-      { path: 'geografiya-belarusi-9.pdf', title: 'География Беларуси', pages: 240, progress: 9, theme: 'geography' }
+      {
+        path: 'english-9.pdf',
+        title: 'Английский язык',
+        coverTitle: 'ENGLISH',
+        year: 2024,
+        size: 0,
+        theme: 'english',
+        demo: true
+      },
+      {
+        path: 'fizika-9.pdf',
+        title: 'Физика',
+        coverTitle: 'ФИЗИКА',
+        year: 2023,
+        size: 0,
+        theme: 'physics',
+        demo: true
+      },
+      {
+        path: 'belaruskaya-litaratura-9.pdf',
+        title: 'Беларуская літаратура',
+        coverTitle: 'БЕЛАРУСКАЯ ЛІТАРАТУРА',
+        year: 2022,
+        size: 0,
+        theme: 'literature',
+        demo: true
+      },
+      {
+        path: 'geografiya-belarusi-9.pdf',
+        title: 'География Беларуси',
+        coverTitle: 'ГЕОГРАФИЯ БЕЛАРУСИ',
+        year: 2023,
+        size: 0,
+        theme: 'geography',
+        demo: true
+      }
     ];
 
     const state = {
       books: [],
       category: 'all',
       query: '',
-      coversCache: {} // path -> { cover, pages }
+      sort: 'name-asc',
+      metaCache: {}
     };
 
-    // ---------- ТЕМА (ТЁМНАЯ / СВЕТЛАЯ) ----------
+    // ---------- УВЕДОМЛЕНИЯ (ТОСТ) ----------
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+    }
+
+    // ---------- ТЕМА ----------
     const themeBtn = document.getElementById('theme-btn');
     const sunSVG = `
       <svg viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="4.5"></circle>
+        <circle cx="12" cy="12" r="4.2"></circle>
         <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/>
       </svg>`;
     const moonSVG = `
@@ -578,12 +537,10 @@
     function applyTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
       localStorage.setItem('library_theme', theme);
-      // На фото 1 (тёмная тема) — солнце, на фото 2 (светлая) — луна
       themeBtn.innerHTML = theme === 'dark' ? sunSVG : moonSVG;
     }
 
-    const savedTheme = localStorage.getItem('library_theme') || 'dark';
-    applyTheme(savedTheme);
+    applyTheme(localStorage.getItem('library_theme') || 'dark');
 
     themeBtn.addEventListener('click', () => {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -605,7 +562,7 @@
       renderGrid();
     });
 
-    // ---------- ФИЛЬТРЫ ----------
+    // ---------- ФИЛЬТРЫ И СОРТИРОВКА ----------
     document.getElementById('filters').addEventListener('click', (e) => {
       const pill = e.target.closest('.pill');
       if (!pill) return;
@@ -615,12 +572,33 @@
       renderGrid();
     });
 
-    // ---------- ОПРЕДЕЛЕНИЕ КАТЕГОРИИ И НАЗВАНИЯ ----------
+    const sortSelect = document.getElementById('sort-select');
+    sortSelect.addEventListener('change', (e) => {
+      state.sort = e.target.value;
+      renderGrid();
+    });
+
+    // ---------- УТИЛИТЫ ----------
     function formatTitle(filename) {
       const base = filename.split('/').pop().replace(/\.pdf$/i, '');
       const cleaned = base.replace(/[_\-]+/g, ' ').replace(/\s+/g, ' ').trim();
       if (!cleaned) return 'Учебник';
       return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+    }
+
+    function extractYearFromString(str) {
+      if (!str) return null;
+      const match = String(str).match(/(?:^|[^\d])(19\d{2}|20\d{2})(?:[^\d]|$)/);
+      return match ? parseInt(match[1], 10) : null;
+    }
+
+    function detectTheme(filename) {
+      const s = filename.toLowerCase();
+      if (/english|англ/.test(s)) return 'english';
+      if (/фіз|физ|physics/.test(s)) return 'physics';
+      if (/літар|литер|literature/.test(s)) return 'literature';
+      if (/географ|geograph/.test(s)) return 'geography';
+      return 'default';
     }
 
     function detectCategory(filename) {
@@ -637,31 +615,42 @@
       return 'humanities';
     }
 
-    // ---------- ПОЛУЧЕНИЕ СПИСКА PDF ИЗ GITHUB ----------
+    function encodePath(path) {
+      return path.split('/').map(encodeURIComponent).join('/');
+    }
+
+    // ---------- ПОИСК PDF НА GITHUB ----------
     async function discoverPdfFiles() {
       const host = window.location.hostname;
       const pathParts = window.location.pathname.split('/').filter(Boolean);
 
-      // Проверяем, запущено ли на GitHub Pages
       if (host.endsWith('.github.io')) {
         const owner = host.split('.')[0];
         const repo = pathParts.length > 0 && !pathParts[0].includes('.') ? pathParts[0] : `${owner}.github.io`;
-        const cacheKey = `gh_pdfs_${owner}_${repo}`;
+        const cacheKey = `gh_pdfs_v2_${owner}_${repo}`;
 
         try {
-          // Один запрос получает всё дерево репозитория рекурсивно
-          const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/HEAD?recursive=1`);
+          const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/HEAD?recursive=1`, {
+            cache: 'no-store'
+          });
           if (res.ok) {
             const data = await res.json();
             if (Array.isArray(data.tree)) {
               const pdfs = data.tree
                 .filter(item => item.type === 'blob' && /\.pdf$/i.test(item.path))
-                .map(item => ({
-                  path: item.path,
-                  title: formatTitle(item.path),
-                  category: detectCategory(item.path),
-                  size: item.size || 0
-                }));
+                .map(item => {
+                  const year = extractYearFromString(item.path);
+                  return {
+                    path: item.path,
+                    title: formatTitle(item.path),
+                    coverTitle: formatTitle(item.path).toUpperCase(),
+                    category: detectCategory(item.path),
+                    size: item.size || 0,
+                    year,
+                    theme: detectTheme(item.path),
+                    demo: false
+                  };
+                });
 
               if (pdfs.length > 0) {
                 localStorage.setItem(cacheKey, JSON.stringify(pdfs));
@@ -670,73 +659,81 @@
             }
           }
         } catch (err) {
-          console.warn('GitHub API недоступен, пробуем кэш/демо:', err);
+          console.warn('Не удалось получить список PDF с GitHub API:', err);
         }
 
-        // Если сеть недоступна — берём из кэша (офлайн-режим)
         try {
           const cached = localStorage.getItem(cacheKey);
-          if (cached) return JSON.parse(cached);
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
         } catch (_) {}
       }
 
-      // Если PDF в репозитории не найдены — используем демо-набор со скриншотов
+      // Если реальных PDF нет — показываем 4 демо-карточки со скриншота
       return DEMO_BOOKS.map(b => ({
         ...b,
         category: detectCategory(b.path)
       }));
     }
 
-    // ---------- ГЕНЕРАЦИЯ РЕЗЕРВНЫХ ОБЛОЖЕК (как на скриншотах) ----------
-    function createFallbackCover(book) {
-      const palette = {
-        english: ['#67b346', '#0c5c55'],
-        physics: ['#4ea5e0', '#2f80c2'],
-        literature: ['#b8c866', '#8da343'],
-        geography: ['#1b9bd8', '#63c6f2']
+    // ---------- ОБЛОЖКА ПО УМОЛЧАНИЮ ----------
+    function getGradient(theme) {
+      const map = {
+        english: 'linear-gradient(145deg, #3ca142 0%, #246b31 55%, #164523 100%)',
+        physics: 'linear-gradient(145deg, #489bd6 0%, #2b6fa3 55%, #194a73 100%)',
+        literature: 'linear-gradient(145deg, #a8b854 0%, #7d9138 55%, #566622 100%)',
+        geography: 'linear-gradient(145deg, #23a3de 0%, #1c7ab8 55%, #165588 100%)',
+        default: 'linear-gradient(145deg, #4f6ef7 0%, #2d46b9 100%)'
       };
-      const colors = palette[book.theme] || ['#3b66f5', '#1e3a8a'];
+      return map[theme] || map.default;
+    }
 
+    function createFallbackCover(book) {
       const div = document.createElement('div');
       div.className = 'cover-fallback';
-      div.style.background = `linear-gradient(135deg, ${colors[0]} 0%, ${colors[1]} 100%)`;
+      div.style.background = getGradient(book.theme);
 
-      // Если это демо-книги, рисуем надписи как на скриншотах
-      const topText = book.theme === 'english' ? 'ENGLISH' : book.title.toUpperCase();
-      div.innerHTML = `
-        <div class="cover-fallback-top">${topText}</div>
-        <div class="cover-fallback-num">9</div>
-      `;
+      const title = document.createElement('div');
+      title.className = 'cover-fallback-title';
+      title.textContent = book.coverTitle || book.title.toUpperCase();
+
+      div.appendChild(title);
       return div;
     }
 
-    // ---------- ИЗВЛЕЧЕНИЕ ОБЛОЖКИ И КОЛИЧЕСТВА СТРАНИЦ ЧЕРЕЗ PDF.JS ----------
+    // ---------- ЗАГРУЗКА ОБЛОЖКИ И ГОДА ИЗ PDF.JS ----------
     async function loadPdfMetadata(book) {
-      const cacheKey = `pdf_meta_v1_${book.path}`;
+      if (book.demo || !window.pdfjsLib) return null;
+
+      const cacheKey = `pdf_meta_v2_${book.path}`;
       try {
         const cached = localStorage.getItem(cacheKey);
         if (cached) {
           const parsed = JSON.parse(cached);
-          state.coversCache[book.path] = parsed;
-          book.pages = parsed.pages || book.pages;
+          state.metaCache[book.path] = parsed;
+          if (!book.year && parsed.year) book.year = parsed.year;
           book.cover = parsed.cover;
           return parsed;
         }
       } catch (_) {}
 
-      if (!window.pdfjsLib) return null;
-
       try {
-        const encodedPath = book.path.split('/').map(encodeURIComponent).join('/');
-        const loadingTask = pdfjsLib.getDocument({ url: encodedPath });
+        const url = encodePath(book.path);
+        const loadingTask = pdfjsLib.getDocument({ url });
         const pdf = await loadingTask.promise;
-        const pages = pdf.numPages;
 
-        // Рендерим 1-ю страницу как обложку
+        let metaYear = null;
+        try {
+          const meta = await pdf.getMetadata();
+          const info = meta && meta.info ? meta.info : {};
+          metaYear = extractYearFromString(info.CreationDate) || extractYearFromString(info.ModDate);
+        } catch (_) {}
+
         const page = await pdf.getPage(1);
         const viewport = page.getViewport({ scale: 1 });
-        const targetWidth = 360;
-        const scale = targetWidth / viewport.width;
+        const scale = 360 / viewport.width;
         const scaledViewport = page.getViewport({ scale });
 
         const canvas = document.createElement('canvas');
@@ -747,42 +744,105 @@
         await page.render({ canvasContext: ctx, viewport: scaledViewport }).promise;
         const cover = canvas.toDataURL('image/jpeg', 0.82);
 
-        const meta = { pages, cover };
-        state.coversCache[book.path] = meta;
-        book.pages = pages;
+        const result = { cover, year: metaYear };
+        state.metaCache[book.path] = result;
+        if (!book.year && metaYear) book.year = metaYear;
         book.cover = cover;
 
         try {
-          localStorage.setItem(cacheKey, JSON.stringify(meta));
+          localStorage.setItem(cacheKey, JSON.stringify(result));
         } catch (_) {}
 
-        return meta;
-      } catch (err) {
-        // Файл ещё не положен в проект или заблокирован CORS — оставляем красивую обложку
+        return result;
+      } catch (_) {
         return null;
       }
     }
 
-    // ---------- ОТРИСОВКА СЕТКИ ----------
-    const gridEl = document.getElementById('grid');
-    const subtitleEl = document.getElementById('subtitle');
+    // ---------- СКАЧИВАНИЕ БЕЗ ОШИБКИ .PDF.HTML ----------
+    async function downloadBook(book) {
+      if (book.demo) {
+        showToast('Это демо-обложка. Добавьте PDF-файл в репозиторий, и он появится автоматически.');
+        return;
+      }
 
-    function pluralizeBooks(n) {
-      const mod10 = n % 10;
-      const mod100 = n % 100;
-      if (mod10 === 1 && mod100 !== 11) return `${n} учебник`;
-      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return `${n} учебника`;
-      return `${n} учебников`;
+      const url = encodePath(book.path);
+      const fileName = book.path.split('/').pop();
+
+      try {
+        const res = await fetch(url);
+        if (!res.ok) {
+          showToast('Файл не найден в репозитории.');
+          return;
+        }
+        const blob = await res.blob();
+        if (blob.type && blob.type.includes('text/html')) {
+          showToast('Ошибка: вместо PDF получена HTML-страница.');
+          return;
+        }
+
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+      } catch (err) {
+        showToast('Не удалось скачать файл.');
+      }
+    }
+
+    // ---------- ОТРИСОВКА ----------
+    const gridEl = document.getElementById('grid');
+
+    function sortBooks(list) {
+      const sorted = [...list];
+      const byYear = (b) => b.year || 0;
+
+      switch (state.sort) {
+        case 'name-desc':
+          sorted.sort((a, b) => b.title.localeCompare(a.title, 'ru'));
+          break;
+        case 'year-desc':
+          sorted.sort((a, b) => byYear(b) - byYear(a) || a.title.localeCompare(b.title, 'ru'));
+          break;
+        case 'year-asc':
+          sorted.sort((a, b) => {
+            if (!a.year && !b.year) return a.title.localeCompare(b.title, 'ru');
+            if (!a.year) return 1;
+            if (!b.year) return -1;
+            return a.year - b.year || a.title.localeCompare(b.title, 'ru');
+          });
+          break;
+        case 'size-desc':
+          sorted.sort((a, b) => (b.size || 0) - (a.size || 0));
+          break;
+        case 'size-asc':
+          sorted.sort((a, b) => (a.size || 0) - (b.size || 0));
+          break;
+        case 'name-asc':
+        default:
+          sorted.sort((a, b) => a.title.localeCompare(b.title, 'ru'));
+          break;
+      }
+      return sorted;
     }
 
     function renderGrid() {
-      const list = state.books.filter(b => {
+      const filtered = state.books.filter(b => {
         const matchCat = state.category === 'all' || b.category === state.category;
-        const matchQuery = !state.query || b.title.toLowerCase().includes(state.query);
+        const q = state.query;
+        const matchQuery =
+          !q ||
+          b.title.toLowerCase().includes(q) ||
+          b.path.toLowerCase().includes(q) ||
+          (b.year && String(b.year).includes(q));
         return matchCat && matchQuery;
       });
 
-      subtitleEl.textContent = `${pluralizeBooks(state.books.length)} · полностью офлайн`;
+      const list = sortBooks(filtered);
       gridEl.innerHTML = '';
 
       if (list.length === 0) {
@@ -797,7 +857,7 @@
         const coverWrap = document.createElement('div');
         coverWrap.className = 'cover-wrap';
 
-        const cached = state.coversCache[book.path];
+        const cached = state.metaCache[book.path];
         const coverSrc = (cached && cached.cover) || book.cover;
 
         if (coverSrc) {
@@ -811,54 +871,53 @@
           coverWrap.appendChild(createFallbackCover(book));
         }
 
-        // Кнопка скачивания прямо на карточке
-        const encodedPath = book.path.split('/').map(encodeURIComponent).join('/');
-        const dlBtn = document.createElement('a');
-        dlBtn.className = 'dl-badge';
-        dlBtn.href = encodedPath;
-        dlBtn.download = book.path.split('/').pop();
+        // Кнопка скачивания
+        const dlBtn = document.createElement('button');
+        dlBtn.type = 'button';
+        dlBtn.className = 'dl-btn';
         dlBtn.title = 'Скачать PDF';
+        dlBtn.setAttribute('aria-label', 'Скачать PDF');
         dlBtn.innerHTML = `
+          <span class="dl-dot"></span>
+          <span class="dl-circle"></span>
           <svg viewBox="0 0 24 24">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
+            <path d="M12 4v11"/>
+            <path d="M8 11l4 4 4-4"/>
+            <path d="M5 15v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/>
           </svg>
         `;
-        dlBtn.addEventListener('click', (e) => e.stopPropagation());
+        dlBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          downloadBook(book);
+        });
         coverWrap.appendChild(dlBtn);
 
-        // Название
+        // Название + год
+        const titleRow = document.createElement('div');
+        titleRow.className = 'title-row';
+
         const titleEl = document.createElement('div');
         titleEl.className = 'card-title';
         titleEl.textContent = book.title;
+        titleRow.appendChild(titleEl);
 
-        // Прогресс / количество страниц
-        const metaEl = document.createElement('div');
-        metaEl.className = 'card-meta';
-
-        const totalPages = book.pages || (cached && cached.pages) || 0;
-        const progressPages = book.progress ?? (totalPages ? 1 : 0);
-        const pct = totalPages ? Math.max(4, Math.min(100, Math.round((progressPages / totalPages) * 100))) : 4;
-
-        metaEl.innerHTML = `
-          <div class="progress-track">
-            <div class="progress-fill" style="width: ${pct}%"></div>
-          </div>
-          <div class="page-count">${totalPages ? `${progressPages} / ${totalPages} стр.` : 'PDF'}</div>
-        `;
+        if (book.year) {
+          const yearEl = document.createElement('div');
+          yearEl.className = 'card-year';
+          yearEl.textContent = book.year;
+          titleRow.appendChild(yearEl);
+        }
 
         card.appendChild(coverWrap);
-        card.appendChild(titleEl);
-        card.appendChild(metaEl);
+        card.appendChild(titleRow);
 
-        // Клик по карточке — открывает модальное окно чтения/скачивания
-        card.addEventListener('click', () => openModal(book));
+        // Клик по карточке тоже скачивает
+        card.addEventListener('click', () => downloadBook(book));
 
         gridEl.appendChild(card);
 
-        // Если метаданных PDF ещё нет в кэше — подгружаем через PDF.js
-        if (!cached && window.pdfjsLib) {
+        // Подгрузка обложки/года из PDF, если ещё не в кэше
+        if (!book.demo && !cached && window.pdfjsLib) {
           loadPdfMetadata(book).then(meta => {
             if (!meta) return;
             const img = coverWrap.querySelector('.cover-img');
@@ -873,49 +932,21 @@
               newImg.alt = book.title;
               coverWrap.prepend(newImg);
             }
-            const countEl = card.querySelector('.page-count');
-            const fillEl = card.querySelector('.progress-fill');
-            const prog = book.progress ?? 1;
-            if (countEl) countEl.textContent = `${prog} / ${meta.pages} стр.`;
-            if (fillEl) fillEl.style.width = `${Math.max(4, Math.round((prog / meta.pages) * 100))}%`;
+            if (meta.year && !titleRow.querySelector('.card-year')) {
+              const yearEl = document.createElement('div');
+              yearEl.className = 'card-year';
+              yearEl.textContent = meta.year;
+              titleRow.appendChild(yearEl);
+              if (state.sort.startsWith('year')) renderGrid();
+            }
           });
         }
       });
     }
 
-    // ---------- МОДАЛЬНОЕ ОКНО (ЧТЕНИЕ + СКАЧИВАНИЕ) ----------
-    const modalOverlay = document.getElementById('modal-overlay');
-    const modalTitle = document.getElementById('modal-title');
-    const modalDownload = document.getElementById('modal-download');
-    const modalIframe = document.getElementById('modal-iframe');
-    const modalClose = document.getElementById('modal-close');
-
-    function openModal(book) {
-      const encodedPath = book.path.split('/').map(encodeURIComponent).join('/');
-      modalTitle.textContent = book.title;
-      modalDownload.href = encodedPath;
-      modalDownload.download = book.path.split('/').pop();
-      modalIframe.src = encodedPath;
-      modalOverlay.classList.add('open');
-    }
-
-    function closeModal() {
-      modalOverlay.classList.remove('open');
-      modalIframe.src = '';
-    }
-
-    modalClose.addEventListener('click', closeModal);
-    modalOverlay.addEventListener('click', (e) => {
-      if (e.target === modalOverlay) closeModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
-    });
-
     // ---------- СТАРТ ----------
     (async function init() {
-      const books = await discoverPdfFiles();
-      state.books = books;
+      state.books = await discoverPdfFiles();
       renderGrid();
     })();
   </script>
