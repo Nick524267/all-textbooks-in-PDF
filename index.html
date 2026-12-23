@@ -17,10 +17,16 @@
       --pill-active-bg: #98b0ff;
       --pill-active-text: #090b10;
       --btn-bg: #14161b;
-      --btn-border: #22252e;
+      --btn-border: #252832;
       --btn-icon: #ffffff;
+      --search-color: #ffffff;
       --accent: #98b0ff;
       --toast-bg: #1b1e26;
+      --sheet-bg: #2b2c30;
+      --sheet-text: #f2f3f5;
+      --sheet-divider: rgba(255, 255, 255, 0.08);
+      --radio-border: #9ea3ad;
+      --radio-active: #92aeff;
     }
 
     :root[data-theme="light"] {
@@ -35,9 +41,15 @@
       --pill-active-text: #ffffff;
       --btn-bg: #ffffff;
       --btn-border: #e2e7f0;
-      --btn-icon: #1f2937;
+      --btn-icon: #111827;
+      --search-color: #0b0d11;
       --accent: #2850e8;
       --toast-bg: #111827;
+      --sheet-bg: #ffffff;
+      --sheet-text: #111827;
+      --sheet-divider: #e5e7eb;
+      --radio-border: #9ca3af;
+      --radio-active: #2850e8;
     }
 
     * {
@@ -115,13 +127,9 @@
     }
 
     .icon-btn svg {
-      width: 21px;
-      height: 21px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+      width: 22px;
+      height: 22px;
+      display: block;
     }
 
     /* Поиск */
@@ -183,41 +191,49 @@
       border-color: var(--pill-active-bg);
     }
 
-    /* Строка сортировки */
+    /* Кнопка открытия сортировки */
     .sort-row {
+      margin-top: 12px;
       display: flex;
       align-items: center;
+    }
+
+    .sort-trigger {
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
-      margin-top: 12px;
-    }
-
-    .sort-label {
-      font-size: 13px;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    .sort-select {
-      appearance: none;
-      -webkit-appearance: none;
       background: var(--pill-bg);
       color: var(--text);
       border: 1px solid var(--pill-border);
-      border-radius: 10px;
-      padding: 6px 28px 6px 12px;
+      border-radius: 12px;
+      padding: 8px 12px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      outline: none;
-      background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
-                        linear-gradient(135deg, var(--muted) 50%, transparent 50%);
-      background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
-      background-size: 5px 5px, 5px 5px;
-      background-repeat: no-repeat;
+      transition: border-color 0.2s ease, transform 0.15s ease;
     }
 
-    .sort-select:focus {
+    .sort-trigger:hover {
       border-color: var(--accent);
+    }
+
+    .sort-trigger:active {
+      transform: scale(0.98);
+    }
+
+    .sort-trigger-label {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .sort-trigger svg {
+      width: 15px;
+      height: 15px;
+      stroke: var(--muted);
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     /* Сетка книг */
@@ -225,7 +241,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px 14px;
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
     @media (min-width: 640px) {
@@ -304,6 +320,9 @@
       cursor: pointer;
       z-index: 2;
       transition: transform 0.15s ease;
+      background: transparent;
+      border: none;
+      padding: 0;
     }
 
     .dl-btn:hover {
@@ -314,7 +333,6 @@
       transform: scale(0.94);
     }
 
-    /* Тёмный круг кнопки */
     .dl-btn .dl-circle {
       position: absolute;
       inset: 0;
@@ -325,7 +343,6 @@
       z-index: 1;
     }
 
-    /* Белый кружок, выглядывающий сверху-справа как на фото */
     .dl-btn .dl-dot {
       position: absolute;
       top: -4px;
@@ -383,6 +400,96 @@
       font-size: 16px;
     }
 
+    /* ---------- BOTTOM SHEET ВЫБОРА СОРТИРОВКИ (ФОТО 3) ---------- */
+    .sheet-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .sheet-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 460px;
+      background: var(--sheet-bg);
+      color: var(--sheet-text);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      transform: translateY(16px) scale(0.98);
+      transition: transform 0.22s ease;
+    }
+
+    .sheet-overlay.open .sheet {
+      transform: translateY(0) scale(1);
+    }
+
+    .sheet-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+      padding: 19px 22px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--sheet-divider);
+      color: var(--sheet-text);
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .sheet-item:last-child {
+      border-bottom: none;
+    }
+
+    .sheet-item:hover {
+      background: rgba(128, 128, 128, 0.08);
+    }
+
+    .sheet-item:active {
+      background: rgba(128, 128, 128, 0.14);
+    }
+
+    .radio-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--radio-border);
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      transition: border-color 0.15s ease;
+    }
+
+    .sheet-item.selected .radio-circle {
+      border-color: var(--radio-active);
+    }
+
+    .sheet-item.selected .radio-circle::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--radio-active);
+    }
+
     /* Тост-уведомление */
     .toast {
       position: fixed;
@@ -398,10 +505,10 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 200;
+      z-index: 400;
       max-width: 90vw;
       text-align: center;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
     .toast.show {
@@ -419,12 +526,8 @@
           <h1>Учебники 9 класса</h1>
         </div>
         <div class="header-actions">
-          <button class="icon-btn" id="search-btn" title="Поиск" aria-label="Поиск">
-            <svg viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="7"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-          </button>
+          <button class="icon-btn" id="search-btn" title="Поиск" aria-label="Поиск"></button>
+          <button class="icon-btn" id="fullscreen-btn" title="Полноэкранный режим" aria-label="Полноэкранный режим"></button>
           <button class="icon-btn" id="theme-btn" title="Сменить тему" aria-label="Сменить тему"></button>
         </div>
       </div>
@@ -442,18 +545,23 @@
     </div>
 
     <div class="sort-row">
-      <span class="sort-label">Сортировка:</span>
-      <select id="sort-select" class="sort-select" aria-label="Сортировка">
-        <option value="name-asc">По названию (А–Я)</option>
-        <option value="name-desc">По названию (Я–А)</option>
-        <option value="year-desc">По году (сначала новые)</option>
-        <option value="year-asc">По году (сначала старые)</option>
-        <option value="size-desc">По размеру (большие)</option>
-        <option value="size-asc">По размеру (маленькие)</option>
-      </select>
+      <button type="button" class="sort-trigger" id="sort-trigger">
+        <span class="sort-trigger-label">Сортировка:</span>
+        <span id="sort-trigger-value">По названию (А–Я)</span>
+        <svg viewBox="0 0 24 24">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
     </div>
 
     <main class="grid" id="grid"></main>
+  </div>
+
+  <!-- Модальное окно выбора сортировки (фото 3) -->
+  <div class="sheet-overlay" id="sort-overlay" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Выбор сортировки">
+      <div id="sort-options"></div>
+    </div>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -463,6 +571,15 @@
       pdfjsLib.GlobalWorkerOptions.workerSrc =
         'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
+
+    const SORT_OPTIONS = [
+      { value: 'name-asc', label: 'По названию (А–Я)' },
+      { value: 'name-desc', label: 'По названию (Я–А)' },
+      { value: 'year-desc', label: 'По году (сначала новые)' },
+      { value: 'year-asc', label: 'По году (сначала старые)' },
+      { value: 'size-desc', label: 'По размеру (большие)' },
+      { value: 'size-asc', label: 'По размеру (маленькие)' }
+    ];
 
     // Демо-карточки (используются только если в репозитории ещё нет PDF-файлов)
     const DEMO_BOOKS = [
@@ -512,7 +629,7 @@
       metaCache: {}
     };
 
-    // ---------- УВЕДОМЛЕНИЯ (ТОСТ) ----------
+    // ---------- ТОСТ ----------
     const toastEl = document.getElementById('toast');
     let toastTimer = null;
     function showToast(msg) {
@@ -522,22 +639,64 @@
       toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
     }
 
-    // ---------- ТЕМА ----------
+    // ---------- ИКОНКИ (КАК НА ФОТО 1 И 2) ----------
+    const searchIconSVG = `
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="5.8" fill="none" stroke="currentColor" stroke-width="2.6"/>
+        <line x1="15" y1="15" x2="20" y2="20" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>`;
+
+    // Жёлтое солнце для тёмной темы (фото 1)
+    const sunIconSVG = `
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.1" fill="#f8c646"/>
+        <g stroke="#f8c646" stroke-width="2.1" stroke-linecap="round">
+          <line x1="12" y1="2.8" x2="12" y2="4.6"/>
+          <line x1="12" y1="19.4" x2="12" y2="21.2"/>
+          <line x1="2.8" y1="12" x2="4.6" y2="12"/>
+          <line x1="19.4" y1="12" x2="21.2" y2="12"/>
+          <line x1="5.5" y1="5.5" x2="6.8" y2="6.8"/>
+          <line x1="17.2" y1="17.2" x2="18.5" y2="18.5"/>
+          <line x1="18.5" y1="5.5" x2="17.2" y2="6.8"/>
+          <line x1="6.8" y1="17.2" x2="5.5" y2="18.5"/>
+        </g>
+      </svg>`;
+
+    // Тёмно-синий плотный полумесяц для светлой темы (фото 2)
+    const moonIconSVG = `
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#2b4382" d="M13.6 5.8 A7.8 7.8 0 1 0 18.4 14.6 A5.4 5.4 0 0 1 13.6 5.8 Z"/>
+      </svg>`;
+
+    // Полноэкранные иконки
+    const expandIconSVG = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 3 21 3 21 9"></polyline>
+        <polyline points="9 21 3 21 3 15"></polyline>
+        <line x1="21" y1="3" x2="14" y2="10"></line>
+        <line x1="3" y1="21" x2="10" y2="14"></line>
+      </svg>`;
+
+    const compressIconSVG = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="4 14 10 14 10 20"></polyline>
+        <polyline points="20 10 14 10 14 4"></polyline>
+        <line x1="14" y1="10" x2="21" y2="3"></line>
+        <line x1="3" y1="21" x2="10" y2="14"></line>
+      </svg>`;
+
+    // ---------- ПРИМЕНЕНИЕ ИКОНОК ПО ТЕМЕ ----------
+    const searchBtn = document.getElementById('search-btn');
     const themeBtn = document.getElementById('theme-btn');
-    const sunSVG = `
-      <svg viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="4.2"></circle>
-        <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/>
-      </svg>`;
-    const moonSVG = `
-      <svg viewBox="0 0 24 24">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-      </svg>`;
+    const fullscreenBtn = document.getElementById('fullscreen-btn');
+
+    searchBtn.innerHTML = searchIconSVG;
 
     function applyTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
       localStorage.setItem('library_theme', theme);
-      themeBtn.innerHTML = theme === 'dark' ? sunSVG : moonSVG;
+      // Тёмная тема: жёлтое солнце (фото 1). Светлая тема: синий полумесяц (фото 2).
+      themeBtn.innerHTML = theme === 'dark' ? sunIconSVG : moonIconSVG;
     }
 
     applyTheme(localStorage.getItem('library_theme') || 'dark');
@@ -547,8 +706,39 @@
       applyTheme(next);
     });
 
+    // ---------- ПОЛНОЭКРАННЫЙ РЕЖИМ ----------
+    function updateFullscreenIcon() {
+      const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      fullscreenBtn.innerHTML = isFs ? compressIconSVG : expandIconSVG;
+      fullscreenBtn.title = isFs ? 'Выйти из полноэкранного режима' : 'Полноэкранный режим';
+    }
+
+    async function toggleFullscreen() {
+      try {
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) {
+            await document.documentElement.requestFullscreen();
+          } else if (document.documentElement.webkitRequestFullscreen) {
+            document.documentElement.webkitRequestFullscreen();
+          }
+        } else {
+          if (document.exitFullscreen) {
+            await document.exitFullscreen();
+          } else if (document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+          }
+        }
+      } catch (_) {
+        showToast('Полноэкранный режим недоступен в этом браузере.');
+      }
+    }
+
+    fullscreenBtn.addEventListener('click', toggleFullscreen);
+    document.addEventListener('fullscreenchange', updateFullscreenIcon);
+    document.addEventListener('webkitfullscreenchange', updateFullscreenIcon);
+    updateFullscreenIcon();
+
     // ---------- ПОИСК ----------
-    const searchBtn = document.getElementById('search-btn');
     const searchWrap = document.getElementById('search-wrap');
     const searchInput = document.getElementById('search-input');
 
@@ -562,7 +752,7 @@
       renderGrid();
     });
 
-    // ---------- ФИЛЬТРЫ И СОРТИРОВКА ----------
+    // ---------- ФИЛЬТРЫ ----------
     document.getElementById('filters').addEventListener('click', (e) => {
       const pill = e.target.closest('.pill');
       if (!pill) return;
@@ -572,10 +762,49 @@
       renderGrid();
     });
 
-    const sortSelect = document.getElementById('sort-select');
-    sortSelect.addEventListener('change', (e) => {
-      state.sort = e.target.value;
-      renderGrid();
+    // ---------- КАСТОМНЫЙ ВЫБОР СОРТИРОВКИ (BOTTOM SHEET) ----------
+    const sortOverlay = document.getElementById('sort-overlay');
+    const sortOptionsEl = document.getElementById('sort-options');
+    const sortTrigger = document.getElementById('sort-trigger');
+    const sortTriggerValue = document.getElementById('sort-trigger-value');
+
+    function renderSortSheet() {
+      sortOptionsEl.innerHTML = '';
+      SORT_OPTIONS.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sheet-item' + (state.sort === opt.value ? ' selected' : '');
+        btn.innerHTML = `
+          <span>${opt.label}</span>
+          <span class="radio-circle" aria-hidden="true"></span>
+        `;
+        btn.addEventListener('click', () => {
+          state.sort = opt.value;
+          sortTriggerValue.textContent = opt.label;
+          closeSortSheet();
+          renderGrid();
+        });
+        sortOptionsEl.appendChild(btn);
+      });
+    }
+
+    function openSortSheet() {
+      renderSortSheet();
+      sortOverlay.classList.add('open');
+      sortOverlay.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeSortSheet() {
+      sortOverlay.classList.remove('open');
+      sortOverlay.setAttribute('aria-hidden', 'true');
+    }
+
+    sortTrigger.addEventListener('click', openSortSheet);
+    sortOverlay.addEventListener('click', (e) => {
+      if (e.target === sortOverlay) closeSortSheet();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeSortSheet();
     });
 
     // ---------- УТИЛИТЫ ----------
@@ -627,7 +856,7 @@
       if (host.endsWith('.github.io')) {
         const owner = host.split('.')[0];
         const repo = pathParts.length > 0 && !pathParts[0].includes('.') ? pathParts[0] : `${owner}.github.io`;
-        const cacheKey = `gh_pdfs_v2_${owner}_${repo}`;
+        const cacheKey = `gh_pdfs_v3_${owner}_${repo}`;
 
         try {
           const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/HEAD?recursive=1`, {
@@ -671,7 +900,6 @@
         } catch (_) {}
       }
 
-      // Если реальных PDF нет — показываем 4 демо-карточки со скриншота
       return DEMO_BOOKS.map(b => ({
         ...b,
         category: detectCategory(b.path)
@@ -707,7 +935,7 @@
     async function loadPdfMetadata(book) {
       if (book.demo || !window.pdfjsLib) return null;
 
-      const cacheKey = `pdf_meta_v2_${book.path}`;
+      const cacheKey = `pdf_meta_v3_${book.path}`;
       try {
         const cached = localStorage.getItem(cacheKey);
         if (cached) {
@@ -759,7 +987,7 @@
       }
     }
 
-    // ---------- СКАЧИВАНИЕ БЕЗ ОШИБКИ .PDF.HTML ----------
+    // ---------- СКАЧИВАНИЕ ----------
     async function downloadBook(book) {
       if (book.demo) {
         showToast('Это демо-обложка. Добавьте PDF-файл в репозиторий, и он появится автоматически.');
@@ -789,12 +1017,12 @@
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
-      } catch (err) {
+      } catch (_) {
         showToast('Не удалось скачать файл.');
       }
     }
 
-    // ---------- ОТРИСОВКА ----------
+    // ---------- СОРТИРОВКА И ОТРИСОВКА ----------
     const gridEl = document.getElementById('grid');
 
     function sortBooks(list) {
@@ -871,7 +1099,6 @@
           coverWrap.appendChild(createFallbackCover(book));
         }
 
-        // Кнопка скачивания
         const dlBtn = document.createElement('button');
         dlBtn.type = 'button';
         dlBtn.className = 'dl-btn';
@@ -892,7 +1119,6 @@
         });
         coverWrap.appendChild(dlBtn);
 
-        // Название + год
         const titleRow = document.createElement('div');
         titleRow.className = 'title-row';
 
@@ -911,12 +1137,9 @@
         card.appendChild(coverWrap);
         card.appendChild(titleRow);
 
-        // Клик по карточке тоже скачивает
         card.addEventListener('click', () => downloadBook(book));
-
         gridEl.appendChild(card);
 
-        // Подгрузка обложки/года из PDF, если ещё не в кэше
         if (!book.demo && !cached && window.pdfjsLib) {
           loadPdfMetadata(book).then(meta => {
             if (!meta) return;
@@ -946,6 +1169,8 @@
 
     // ---------- СТАРТ ----------
     (async function init() {
+      const defaultOpt = SORT_OPTIONS.find(o => o.value === state.sort);
+      if (defaultOpt) sortTriggerValue.textContent = defaultOpt.label;
       state.books = await discoverPdfFiles();
       renderGrid();
     })();
