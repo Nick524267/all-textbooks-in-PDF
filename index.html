@@ -19,7 +19,6 @@
       --btn-bg: #14161b;
       --btn-border: #252832;
       --btn-icon: #ffffff;
-      --search-color: #ffffff;
       --accent: #98b0ff;
       --toast-bg: #1b1e26;
       --sheet-bg: #2b2c30;
@@ -42,7 +41,6 @@
       --btn-bg: #ffffff;
       --btn-border: #e2e7f0;
       --btn-icon: #111827;
-      --search-color: #0b0d11;
       --accent: #2850e8;
       --toast-bg: #111827;
       --sheet-bg: #ffffff;
@@ -74,7 +72,6 @@
       padding: 18px 14px 28px;
     }
 
-    /* Шапка */
     .header-top {
       display: flex;
       justify-content: space-between;
@@ -132,7 +129,6 @@
       display: block;
     }
 
-    /* Поиск */
     .search-wrap {
       margin-top: 14px;
       display: none;
@@ -157,7 +153,6 @@
       border-color: var(--accent);
     }
 
-    /* Фильтры-таблетки */
     .filters {
       display: flex;
       gap: 10px;
@@ -191,7 +186,6 @@
       border-color: var(--pill-active-bg);
     }
 
-    /* Кнопка открытия сортировки */
     .sort-row {
       margin-top: 12px;
       display: flex;
@@ -236,7 +230,6 @@
       stroke-linejoin: round;
     }
 
-    /* Сетка книг */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -285,7 +278,6 @@
       display: block;
     }
 
-    /* Градиентная обложка как на скриншотах */
     .cover-fallback {
       width: 100%;
       height: 100%;
@@ -297,7 +289,7 @@
     }
 
     .cover-fallback-title {
-      font-size: clamp(17px, 4.6vw, 22px);
+      font-size: clamp(16px, 4.4vw, 21px);
       font-weight: 800;
       line-height: 1.12;
       text-transform: uppercase;
@@ -306,7 +298,6 @@
       word-break: break-word;
     }
 
-    /* Кнопка скачивания в правом нижнем углу обложки */
     .dl-btn {
       position: absolute;
       right: 10px;
@@ -400,7 +391,7 @@
       font-size: 16px;
     }
 
-    /* ---------- BOTTOM SHEET ВЫБОРА СОРТИРОВКИ (ФОТО 3) ---------- */
+    /* Bottom sheet сортировки */
     .sheet-overlay {
       position: fixed;
       inset: 0;
@@ -490,7 +481,6 @@
       background: var(--radio-active);
     }
 
-    /* Тост-уведомление */
     .toast {
       position: fixed;
       left: 50%;
@@ -557,7 +547,6 @@
     <main class="grid" id="grid"></main>
   </div>
 
-  <!-- Модальное окно выбора сортировки (фото 3) -->
   <div class="sheet-overlay" id="sort-overlay" aria-hidden="true">
     <div class="sheet" role="dialog" aria-modal="true" aria-label="Выбор сортировки">
       <div id="sort-options"></div>
@@ -581,43 +570,112 @@
       { value: 'size-asc', label: 'По размеру (маленькие)' }
     ];
 
-    // Демо-карточки (используются только если в репозитории ещё нет PDF-файлов)
-    const DEMO_BOOKS = [
+    // Точный список ваших 15 файлов из репозитория + оформление
+    const KNOWN_BOOKS = [
       {
-        path: 'english-9.pdf',
-        title: 'Английский язык',
-        coverTitle: 'ENGLISH',
-        year: 2024,
-        size: 0,
-        theme: 'english',
-        demo: true
+        path: 'algebra_9.pdf',
+        title: 'Алгебра',
+        coverTitle: 'АЛГЕБРА',
+        category: 'exact',
+        theme: 'default'
       },
       {
-        path: 'fizika-9.pdf',
+        path: 'geom_9.pdf',
+        title: 'Геометрия',
+        coverTitle: 'ГЕОМЕТРИЯ',
+        category: 'exact',
+        theme: 'default'
+      },
+      {
+        path: 'physics_9.pdf',
         title: 'Физика',
         coverTitle: 'ФИЗИКА',
-        year: 2023,
-        size: 0,
-        theme: 'physics',
-        demo: true
+        category: 'exact',
+        theme: 'physics'
       },
       {
-        path: 'belaruskaya-litaratura-9.pdf',
-        title: 'Беларуская літаратура',
-        coverTitle: 'БЕЛАРУСКАЯ ЛІТАРАТУРА',
-        year: 2022,
-        size: 0,
-        theme: 'literature',
-        demo: true
+        path: 'inform_9.pdf',
+        title: 'Информатика',
+        coverTitle: 'ИНФОРМАТИКА',
+        category: 'exact',
+        theme: 'default'
       },
       {
-        path: 'geografiya-belarusi-9.pdf',
+        path: 'bio_9.pdf',
+        title: 'Биология',
+        coverTitle: 'БИОЛОГИЯ',
+        category: 'natural',
+        theme: 'natural'
+      },
+      {
+        path: 'chem_9.pdf',
+        title: 'Химия',
+        coverTitle: 'ХИМИЯ',
+        category: 'natural',
+        theme: 'natural'
+      },
+      {
+        path: 'geo_bel_9.pdf',
         title: 'География Беларуси',
         coverTitle: 'ГЕОГРАФИЯ БЕЛАРУСИ',
-        year: 2023,
-        size: 0,
-        theme: 'geography',
-        demo: true
+        category: 'natural',
+        theme: 'geography'
+      },
+      {
+        path: 'bel_lang_9.pdf',
+        title: 'Беларуская мова',
+        coverTitle: 'БЕЛАРУСКАЯ МОВА',
+        category: 'humanities',
+        theme: 'literature'
+      },
+      {
+        path: 'bel_lit_9.pdf',
+        title: 'Беларуская літаратура',
+        coverTitle: 'БЕЛАРУСКАЯ ЛІТАРАТУРА',
+        category: 'humanities',
+        theme: 'literature'
+      },
+      {
+        path: 'rus_lang_9.pdf',
+        title: 'Русский язык',
+        coverTitle: 'РУССКИЙ ЯЗЫК',
+        category: 'humanities',
+        theme: 'literature'
+      },
+      {
+        path: 'rus_lit_9.pdf',
+        title: 'Русская литература',
+        coverTitle: 'РУССКАЯ ЛИТЕРАТУРА',
+        category: 'humanities',
+        theme: 'literature'
+      },
+      {
+        path: 'english_9.pdf',
+        title: 'Английский язык',
+        coverTitle: 'ENGLISH',
+        category: 'humanities',
+        theme: 'english'
+      },
+      {
+        path: 'hist_bel_9.pdf',
+        title: 'История Беларуси',
+        coverTitle: 'ИСТОРИЯ БЕЛАРУСИ',
+        category: 'humanities',
+        theme: 'geography'
+      },
+      {
+        path: 'hist_world_9.pdf',
+        title: 'Всемирная история',
+        coverTitle: 'ВСЕМИРНАЯ ИСТОРИЯ',
+        category: 'humanities',
+        theme: 'geography'
+      },
+      {
+        path: 'social_9.pdf',
+        title: 'Обществоведение',
+        coverTitle: 'ОБЩЕСТВОВЕДЕНИЕ',
+        category: 'humanities',
+        theme: 'default'
       }
     ];
 
@@ -629,7 +687,6 @@
       metaCache: {}
     };
 
-    // ---------- ТОСТ ----------
     const toastEl = document.getElementById('toast');
     let toastTimer = null;
     function showToast(msg) {
@@ -639,14 +696,13 @@
       toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
     }
 
-    // ---------- ИКОНКИ (КАК НА ФОТО 1 И 2) ----------
+    // Иконки
     const searchIconSVG = `
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="10.5" cy="10.5" r="5.8" fill="none" stroke="currentColor" stroke-width="2.6"/>
         <line x1="15" y1="15" x2="20" y2="20" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
       </svg>`;
 
-    // Жёлтое солнце для тёмной темы (фото 1)
     const sunIconSVG = `
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="4.1" fill="#f8c646"/>
@@ -662,13 +718,11 @@
         </g>
       </svg>`;
 
-    // Тёмно-синий плотный полумесяц для светлой темы (фото 2)
     const moonIconSVG = `
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path fill="#2b4382" d="M13.6 5.8 A7.8 7.8 0 1 0 18.4 14.6 A5.4 5.4 0 0 1 13.6 5.8 Z"/>
       </svg>`;
 
-    // Полноэкранные иконки
     const expandIconSVG = `
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polyline points="15 3 21 3 21 9"></polyline>
@@ -685,17 +739,14 @@
         <line x1="3" y1="21" x2="10" y2="14"></line>
       </svg>`;
 
-    // ---------- ПРИМЕНЕНИЕ ИКОНОК ПО ТЕМЕ ----------
     const searchBtn = document.getElementById('search-btn');
     const themeBtn = document.getElementById('theme-btn');
     const fullscreenBtn = document.getElementById('fullscreen-btn');
-
     searchBtn.innerHTML = searchIconSVG;
 
     function applyTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
       localStorage.setItem('library_theme', theme);
-      // Тёмная тема: жёлтое солнце (фото 1). Светлая тема: синий полумесяц (фото 2).
       themeBtn.innerHTML = theme === 'dark' ? sunIconSVG : moonIconSVG;
     }
 
@@ -706,7 +757,7 @@
       applyTheme(next);
     });
 
-    // ---------- ПОЛНОЭКРАННЫЙ РЕЖИМ ----------
+    // Полноэкранный режим
     function updateFullscreenIcon() {
       const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
       fullscreenBtn.innerHTML = isFs ? compressIconSVG : expandIconSVG;
@@ -738,7 +789,7 @@
     document.addEventListener('webkitfullscreenchange', updateFullscreenIcon);
     updateFullscreenIcon();
 
-    // ---------- ПОИСК ----------
+    // Поиск
     const searchWrap = document.getElementById('search-wrap');
     const searchInput = document.getElementById('search-input');
 
@@ -752,7 +803,7 @@
       renderGrid();
     });
 
-    // ---------- ФИЛЬТРЫ ----------
+    // Фильтры
     document.getElementById('filters').addEventListener('click', (e) => {
       const pill = e.target.closest('.pill');
       if (!pill) return;
@@ -762,7 +813,7 @@
       renderGrid();
     });
 
-    // ---------- КАСТОМНЫЙ ВЫБОР СОРТИРОВКИ (BOTTOM SHEET) ----------
+    // Сортировка (bottom sheet)
     const sortOverlay = document.getElementById('sort-overlay');
     const sortOptionsEl = document.getElementById('sort-options');
     const sortTrigger = document.getElementById('sort-trigger');
@@ -807,7 +858,7 @@
       if (e.key === 'Escape') closeSortSheet();
     });
 
-    // ---------- УТИЛИТЫ ----------
+    // Утилиты
     function formatTitle(filename) {
       const base = filename.split('/').pop().replace(/\.pdf$/i, '');
       const cleaned = base.replace(/[_\-]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -826,19 +877,20 @@
       if (/english|англ/.test(s)) return 'english';
       if (/фіз|физ|physics/.test(s)) return 'physics';
       if (/літар|литер|literature/.test(s)) return 'literature';
-      if (/географ|geograph/.test(s)) return 'geography';
+      if (/географ|geograph|geo_bel/.test(s)) return 'geography';
+      if (/bio|chem/.test(s)) return 'natural';
       return 'default';
     }
 
     function detectCategory(filename) {
       const s = filename.toLowerCase();
-      if (/(физик|алгебр|геометр|математ|информат|астроном|fizika|math|algebra|geometry|physics|informatics)/.test(s)) {
+      if (/(физик|алгебр|геометр|математ|информат|астроном|fizika|math|algebra|geometry|physics|informatics|algebra|geom|inform)/.test(s)) {
         return 'exact';
       }
-      if (/(биолог|хими|географ|эколог|анатом|природ|biolog|chem|geograph)/.test(s)) {
+      if (/(биолог|хими|географ|эколог|анатом|природ|biolog|chem|geograph|geo_bel|bio_|chem_)/.test(s)) {
         return 'natural';
       }
-      if (/(литератур|русск|белорус|английск|истори|обществ|язык|english|literature|history|language)/.test(s)) {
+      if (/(литератур|русск|белорус|английск|истори|обществ|язык|english|literature|history|language|bel_lang|bel_lit|rus_|hist_|social)/.test(s)) {
         return 'humanities';
       }
       return 'humanities';
@@ -848,15 +900,26 @@
       return path.split('/').map(encodeURIComponent).join('/');
     }
 
-    // ---------- ПОИСК PDF НА GITHUB ----------
+    // Сбор списка: точный список + автопоиск через GitHub API (если доступен)
     async function discoverPdfFiles() {
+      const byPath = new Map();
+
+      // 1. Сначала добавляем все известные 15 файлов
+      KNOWN_BOOKS.forEach(b => {
+        byPath.set(b.path, {
+          ...b,
+          year: extractYearFromString(b.path),
+          size: 0
+        });
+      });
+
+      // 2. Пытаемся дополнить/найти новые файлы через GitHub API
       const host = window.location.hostname;
       const pathParts = window.location.pathname.split('/').filter(Boolean);
 
       if (host.endsWith('.github.io')) {
         const owner = host.split('.')[0];
         const repo = pathParts.length > 0 && !pathParts[0].includes('.') ? pathParts[0] : `${owner}.github.io`;
-        const cacheKey = `gh_pdfs_v3_${owner}_${repo}`;
 
         try {
           const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/HEAD?recursive=1`, {
@@ -865,54 +928,40 @@
           if (res.ok) {
             const data = await res.json();
             if (Array.isArray(data.tree)) {
-              const pdfs = data.tree
-                .filter(item => item.type === 'blob' && /\.pdf$/i.test(item.path))
-                .map(item => {
+              const pdfs = data.tree.filter(item => item.type === 'blob' && /\.pdf$/i.test(item.path));
+              pdfs.forEach(item => {
+                const existing = byPath.get(item.path);
+                if (existing) {
+                  existing.size = item.size || 0;
+                } else {
                   const year = extractYearFromString(item.path);
-                  return {
+                  byPath.set(item.path, {
                     path: item.path,
                     title: formatTitle(item.path),
                     coverTitle: formatTitle(item.path).toUpperCase(),
                     category: detectCategory(item.path),
-                    size: item.size || 0,
-                    year,
                     theme: detectTheme(item.path),
-                    demo: false
-                  };
-                });
-
-              if (pdfs.length > 0) {
-                localStorage.setItem(cacheKey, JSON.stringify(pdfs));
-                return pdfs;
-              }
+                    size: item.size || 0,
+                    year
+                  });
+                }
+              });
             }
-          }
-        } catch (err) {
-          console.warn('Не удалось получить список PDF с GitHub API:', err);
-        }
-
-        try {
-          const cached = localStorage.getItem(cacheKey);
-          if (cached) {
-            const parsed = JSON.parse(cached);
-            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
           }
         } catch (_) {}
       }
 
-      return DEMO_BOOKS.map(b => ({
-        ...b,
-        category: detectCategory(b.path)
-      }));
+      return Array.from(byPath.values());
     }
 
-    // ---------- ОБЛОЖКА ПО УМОЛЧАНИЮ ----------
+    // Градиенты обложек
     function getGradient(theme) {
       const map = {
         english: 'linear-gradient(145deg, #3ca142 0%, #246b31 55%, #164523 100%)',
         physics: 'linear-gradient(145deg, #489bd6 0%, #2b6fa3 55%, #194a73 100%)',
         literature: 'linear-gradient(145deg, #a8b854 0%, #7d9138 55%, #566622 100%)',
         geography: 'linear-gradient(145deg, #23a3de 0%, #1c7ab8 55%, #165588 100%)',
+        natural: 'linear-gradient(145deg, #2ea86d 0%, #1d7c4e 100%)',
         default: 'linear-gradient(145deg, #4f6ef7 0%, #2d46b9 100%)'
       };
       return map[theme] || map.default;
@@ -931,11 +980,35 @@
       return div;
     }
 
-    // ---------- ЗАГРУЗКА ОБЛОЖКИ И ГОДА ИЗ PDF.JS ----------
-    async function loadPdfMetadata(book) {
-      if (book.demo || !window.pdfjsLib) return null;
+    // Очередь загрузки обложек PDF (по 2 одновременно, чтобы не вешать мобильный браузер)
+    const pdfQueue = [];
+    let activeLoads = 0;
+    const MAX_LOADS = 2;
 
-      const cacheKey = `pdf_meta_v3_${book.path}`;
+    function enqueuePdfLoad(book, onDone) {
+      pdfQueue.push({ book, onDone });
+      pumpQueue();
+    }
+
+    function pumpQueue() {
+      while (activeLoads < MAX_LOADS && pdfQueue.length > 0) {
+        const task = pdfQueue.shift();
+        activeLoads++;
+        loadPdfMetadata(task.book)
+          .then(meta => {
+            if (meta && task.onDone) task.onDone(meta);
+          })
+          .finally(() => {
+            activeLoads--;
+            pumpQueue();
+          });
+      }
+    }
+
+    async function loadPdfMetadata(book) {
+      if (!window.pdfjsLib) return null;
+
+      const cacheKey = `pdf_meta_v4_${book.path}`;
       try {
         const cached = localStorage.getItem(cacheKey);
         if (cached) {
@@ -949,7 +1022,11 @@
 
       try {
         const url = encodePath(book.path);
-        const loadingTask = pdfjsLib.getDocument({ url });
+        const loadingTask = pdfjsLib.getDocument({
+          url,
+          disableAutoFetch: true,
+          disableStream: true
+        });
         const pdf = await loadingTask.promise;
 
         let metaYear = null;
@@ -982,18 +1059,13 @@
         } catch (_) {}
 
         return result;
-      } catch (_) {
+      } catch (err) {
         return null;
       }
     }
 
-    // ---------- СКАЧИВАНИЕ ----------
+    // Скачивание
     async function downloadBook(book) {
-      if (book.demo) {
-        showToast('Это демо-обложка. Добавьте PDF-файл в репозиторий, и он появится автоматически.');
-        return;
-      }
-
       const url = encodePath(book.path);
       const fileName = book.path.split('/').pop();
 
@@ -1005,7 +1077,7 @@
         }
         const blob = await res.blob();
         if (blob.type && blob.type.includes('text/html')) {
-          showToast('Ошибка: вместо PDF получена HTML-страница.');
+          showToast('Ошибка: файл не является PDF.');
           return;
         }
 
@@ -1018,11 +1090,17 @@
         a.remove();
         setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
       } catch (_) {
-        showToast('Не удалось скачать файл.');
+        // Если fetch заблокирован — пробуем прямое скачивание
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
       }
     }
 
-    // ---------- СОРТИРОВКА И ОТРИСОВКА ----------
+    // Сортировка и отрисовка
     const gridEl = document.getElementById('grid');
 
     function sortBooks(list) {
@@ -1074,7 +1152,7 @@
       gridEl.innerHTML = '';
 
       if (list.length === 0) {
-        gridEl.innerHTML = `<div class="empty">Учебники не найдены. Добавьте PDF-файлы в репозиторий.</div>`;
+        gridEl.innerHTML = `<div class="empty">Учебники не найдены.</div>`;
         return;
       }
 
@@ -1140,8 +1218,8 @@
         card.addEventListener('click', () => downloadBook(book));
         gridEl.appendChild(card);
 
-        if (!book.demo && !cached && window.pdfjsLib) {
-          loadPdfMetadata(book).then(meta => {
+        if (!cached && window.pdfjsLib) {
+          enqueuePdfLoad(book, meta => {
             if (!meta) return;
             const img = coverWrap.querySelector('.cover-img');
             if (img) {
@@ -1167,7 +1245,6 @@
       });
     }
 
-    // ---------- СТАРТ ----------
     (async function init() {
       const defaultOpt = SORT_OPTIONS.find(o => o.value === state.sort);
       if (defaultOpt) sortTriggerValue.textContent = defaultOpt.label;
